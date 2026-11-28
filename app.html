@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salon Manager</title>
+<style>
+:root{--bg:#f3f5f9;--s:#fff;--ink:#14213d;--mut:#6b7488;--ln:#dfe3ec;--nav:#0b2a5b;--acc:#0b2a5b;--ok:#1b8a4b;--bad:#c2303a;--wn:#b87a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--s:#18202e;--ink:#e8ecf4;--mut:#93a0b8;--ln:#2a3548;--nav:#0a1220;--acc:#4f86e8;--ok:#3cc47a;--bad:#ef6a72;--wn:#e3b13c}}
+:root[data-theme="dark"]{--bg:#0f1520;--s:#18202e;--ink:#e8ecf4;--mut:#93a0b8;--ln:#2a3548;--nav:#0a1220;--acc:#4f86e8;--ok:#3cc47a;--bad:#ef6a72;--wn:#e3b13c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;display:flex;min-height:100vh;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+aside{width:180px;flex:none;background:var(--nav);padding:10px 0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{color:#fff;padding:10px 16px 14px;font-size:16px}
+aside button{background:none;border:0;border-radius:0;color:#cfd8ea;text-align:left;padding:10px 16px}
+aside button.on{background:rgba(255,255,255,.14);color:#fff;font-weight:600}
+main{flex:1;min-width:0;padding:18px;max-width:1100px}
+@media(max-width:760px){body{display:block}aside{width:100%;height:auto;flex-direction:row;position:sticky;z-index:5;overflow-x:auto}.brand{display:none}aside button{white-space:nowrap;padding:12px}main{padding:12px}}
+h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:15px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ln);background:var(--s);padding:6px 11px;border-radius:6px}
+input,select,textarea{background:var(--s);border:1px solid var(--ln);border-radius:6px;padding:7px 9px;width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pri,button.on2{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+.box{background:var(--s);border:1px solid var(--ln);border-radius:8px;padding:14px;margin-bottom:14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.bar h2{margin:0}
+.kps{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
+.kp{background:var(--s);border:1px solid var(--ln);border-radius:8px;padding:12px}.kp b{display:block;font-size:20px}.kp span{color:var(--mut);font-size:12px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.wn{color:var(--wn)}.mut{color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g2.wide{grid-template-columns:3fr 2fr}
+@media(max-width:860px){.g2,.g2.wide{grid-template-columns:1fr}}
+.f{display:grid;gap:8px;margin:8px 0}.c2{grid-template-columns:1fr 1fr}.c5{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+label{display:grid;gap:3px;font-size:12px;color:var(--mut)}
+.sc{overflow-x:auto}table{width:100%;border-collapse:collapse}th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut)}
+.ln{display:grid;grid-template-columns:1fr 100px 56px 80px 30px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--ln)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips button{border-radius:14px;font-size:12px}
+.tot div{display:flex;justify-content:space-between;padding:3px 0}.tot .g{font-size:18px;font-weight:700;border-top:2px solid var(--ink);margin-top:4px;padding-top:6px}
+.seg{display:flex;gap:0;margin:6px 0}.seg button{flex:1;border-radius:0}.seg button.on2{z-index:1}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.ap{border-left:4px solid var(--acc);padding:6px 8px;margin-bottom:8px;background:var(--bg);border-radius:4px}.ap.Started{border-color:#7a4fd6}.ap.Billed{border-color:var(--ok)}.ap.No-show{border-color:var(--bad)}
+.ap button{font-size:11px;padding:3px 6px}
+.at{width:28px;padding:2px;font-size:11px}.at.P{background:#d5f0df;color:#14532d}.at.A{background:#f8d7da;color:#7f1d1d}.at.L{background:#fdecc0;color:#6b4a00}.at.WO{background:#d6e8fb;color:#0b3a73}
+.bb{height:8px;background:var(--acc);border-radius:4px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.rc{display:flex;gap:12px;text-align:left;padding:14px;align-items:flex-start;background:var(--s);border-radius:8px}
+.rc i{font-style:normal;width:40px;height:40px;flex:none;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:18px}
+.rc small{display:block;color:var(--mut);font-weight:400;margin-top:3px;font-size:12px}
+summary{cursor:pointer}
+#receipt{display:none}
+@media print{body>*:not(#receipt){display:none!important}#receipt{display:block;width:72mm;margin:0 auto;font:12px/1.4 monospace;color:#000}#receipt .l{display:flex;justify-content:space-between}#receipt hr{border:0;border-top:1px dashed #000}}
+</style></head><body>
+<aside id="nav"></aside><main id="main"></main><div id="receipt"></div><script>window.__DB__=null;</script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),m=n=>'₹'+(Math.round(n*100)/100).toLocaleString('en-IN'),T=()=>new Date().toLocaleDateString('en-CA'),sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const D0={salon:{name:'My Salon',addr:'',phone:'',gst:0},next:1,nid:100,services:[['Haircut',300],['Hair spa',800],['Facial',700],['Threading',50],['Manicure',400],['Pedicure',500]].map((s,i)=>({id:i+1,name:s[0],price:s[1]})),products:[{id:50,name:'Hair serum',price:450,stock:10,min:3}],staff:[],customers:[],bills:[],appts:[],exp:[],cash:[],open:{},att:{}};
+let db=window.__DB__||null,_mig=false;
+if(!db){try{db=JSON.parse(localStorage.getItem('salonmgr')||'null');_mig=!!db}catch(e){}}
+if(!db||!db.salon)db=JSON.parse(JSON.stringify(D0));
+Object.assign(db,{pk:db.pk||[],mem:db.mem||[],pp:db.pp||[],loy:db.loy||{on:0,earn:1,val:1},assets:db.assets||[],tasks:db.tasks||[],tpl:db.tpl||{},sent:db.sent||{},chk:db.chk||{},ph:db.ph||[],ads:db.ads||{},meta:db.meta||{}});
+let _t=0,_err=0;
+const push=()=>{_t=0;fetch('/api/data',{method:'PUT',headers:{'Content-Type':'application/json','X-Requested-With':'salon'},body:JSON.stringify(db)}).then(r=>{if(r.status==401)location.href='/login';else if(!r.ok)throw 0;else _err=0}).catch(()=>{if(!_err++)alert('Could not save to the server. Please check your internet connection.')})};
+const save=()=>{try{localStorage.setItem('salonmgr',JSON.stringify(db))}catch(e){}clearTimeout(_t);_t=setTimeout(push,200)},nid=()=>db.nid++;
+const logout=()=>fetch('/logout',{method:'POST',headers:{'X-Requested-With':'salon'}}).then(()=>location.href='/login');
+if(_mig)setTimeout(save,0);
+const fresh=()=>({name:'',phone:'',lines:[],tip:0,note:'',dt:'fix',dv:0,status:'Paid',paid:0,mode:'Cash',rp:0});
+let v='dash',st={sub:'list',rep:'daily',rng:'today',day:T(),mon:T().slice(0,7),q:'',cat:''},sale=fresh();
+const live=()=>db.bills.filter(b=>!b.del),paidOf=b=>sum(b.pays,p=>p.amt),dueOf=b=>b.total-paidOf(b);
+const inR=d=>st.rng=='today'?d==T():st.rng=='month'?d.slice(0,7)==T().slice(0,7):true;
+const svcName=i=>(db.services.find(s=>s.id==i)||{}).name||'',stfName=i=>(db.staff.find(s=>s.id==i)||{}).name||'';
+function calc(lines,dt,dv,x=0){const sub=sum(lines,l=>l.price*l.qty),disc=Math.min(sub,(dt=='%'?sub*dv/100:dv)+x),tax=(sub-disc)*db.salon.gst/100;return{sub,disc,tax,total:Math.round(sub-disc+tax)}}
+const NAV=[['dash','Dashboard'],['sale','Quick Sale'],['appt','Appointments'],['cust','Customers'],['mkt','Marketing'],['staff','Staff'],['stock','Inventory'],['cash','Cash Register'],['exp','Expense'],['asset','Assets'],['rep','Reports'],['ba','Business Analytics'],['set','Settings'],['mgr','Manager Corner']];
+const go=x=>{v=x;render()};
+function render(){document.title=db.salon.name;$('#nav').innerHTML=`<b class="brand">${esc(db.salon.name)}</b>`+NAV.map(n=>`<button class="${v==n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}</button>`).join('')+'<button onclick="logout()">Log out</button>';({dash:vDash,sale:vSale,appt:vAppt,cust:vCust,mkt:vMkt,staff:vStaff,stock:vStock,cash:vCash,exp:vExp,asset:vAsset,rep:vRep,ba:vBA,set:vSet,mgr:vMgr})[v]();window.scrollTo(0,0)}
+const out=h=>{$('#main').innerHTML=h},tbl=(h,r,e='Nothing here yet.')=>`<div class="sc"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${h.length}" class="mut">${e}</td></tr>`}</tbody></table></div>`;
+const card=(l,x,c='')=>`<div class="kp"><b class="${c}">${x}</b><span>${l}</span></div>`;
+const opts=(a,sel)=>a.map(o=>`<option value="${o[0]}" ${o[0]==sel?'selected':''}>${esc(o[1])}</option>`).join('');
+const rngSel=()=>`<select style="width:auto" onchange="st.rng=this.value;render()">${opts([['today','Today'],['month','This month'],['all','All time']],st.rng)}</select>`;
+const monIn=()=>`<input type="month" style="width:auto" value="${st.mon}" onchange="st.mon=this.value||T().slice(0,7);render()">`;
+const del=(arr,idv)=>{if(!confirm('Delete this?'))return;db[arr]=db[arr].filter(x=>x.id!=idv);save();render()};
+
+/* Dashboard */
+function vDash(){
+ const bs=live().filter(b=>inR(b.day)),pays=live().flatMap(b=>b.pays).filter(p=>inR(p.day)),by=k=>sum(pays.filter(p=>p.mode==k),p=>p.amt);
+ const stf=db.staff.map(s=>{const ls=bs.flatMap(b=>b.lines.filter(l=>l.staff==s.id).map(l=>({b:b.no,a:l.price*l.qty})));return[esc(s.name),new Set(ls.map(l=>l.b)).size,m(sum(ls,l=>l.a))]});
+ const cu={};bs.forEach(b=>{const k=b.cust||'Walk-in';cu[k]=cu[k]||[0,0];cu[k][0]++;cu[k][1]+=b.total});
+ const top=Object.entries(cu).sort((a,b)=>b[1][1]-a[1][1]).slice(0,10).map(([k,x])=>[esc(k),x[0],m(x[1])]);
+ const low=db.products.filter(p=>p.stock<=p.min),ap=db.appts.filter(a=>a.day==T()&&a.st=='Scheduled').length;
+ out(`<div class="bar"><h2>Dashboard</h2>${rngSel()}</div><div class="kps">${card('Collected',m(sum(pays,p=>p.amt)),'ok')}${card('Bills',bs.length)}${card('Average bill',m(bs.length?sum(bs,b=>b.total)/bs.length:0))}${card('Expenses',m(sum(db.exp.filter(e=>inR(e.day)),e=>e.amt)),'bad')}${card('Pending dues',m(sum(live(),dueOf)),'wn')}${card('Appointments today',ap)}${card('Loyalty redeemed',m(sum(bs,b=>b.redeemed||0)))}</div>
+ <div class="g2"><section class="box"><h3>Payments received</h3>${tbl(['Mode','Amount'],['Cash','UPI','Card'].map(k=>[k,m(by(k))]))}</section><section class="box"><h3>Low stock</h3>${low.map(p=>`<div>${esc(p.name)} <b class="bad">${p.stock} left</b></div>`).join('')||'<p class="mut">All products in stock</p>'}</section></div>
+ <section class="box"><h3>Staff leaderboard</h3>${tbl(['Staff','Bills','Sales'],stf,'Add staff in the Staff tab.')}</section><section class="box"><h3>Top customers</h3>${tbl(['Customer','Visits','Revenue'],top)}</section>`)
+}
+
+/* Quick Sale */
+function addL(val){if(!val)return;const k=val[0],i=+val.slice(1),it=({s:db.services,p:db.products,k:db.pk,m:db.mem,w:db.pp}[k]||[]).find(x=>x.id==i);if(!it)return;const e=sale.lines.find(l=>l.k==k&&l.id==i);if(e)e.qty++;else sale.lines.push({k,id:i,name:it.name,price:it.price,qty:1,staff:(db.staff[0]||{}).id||''});vSale()}
+function pick(p){const c=db.customers.find(x=>x.phone==p);if(c){sale.name=c.name;if(c.mem&&c.mem.until>=T()&&!sale.dv){sale.dt='%';sale.dv=c.mem.disc}vSale()}}
+function vSale(){
+ const cu=db.customers.find(x=>sale.phone&&x.phone==sale.phone),rv=Math.min(sale.rp||0,cu?cu.points||0:0)*db.loy.val,c=calc(sale.lines,sale.dt,sale.dv,rv),cnt={};live().flatMap(b=>b.lines).filter(l=>l.k=='s').forEach(l=>cnt[l.id]=(cnt[l.id]||0)+1);
+ const freq=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,8).map(i=>db.services.find(s=>s.id==i)).filter(Boolean);
+ out(`<h2>Quick Sale</h2><div class="g2 wide"><section class="box"><div class="f c2"><label>Mobile<input list="ph" value="${esc(sale.phone)}" oninput="sale.phone=this.value" onchange="pick(this.value)"></label><label>Name (blank for walk-in)<input value="${esc(sale.name)}" oninput="sale.name=this.value"></label></div><datalist id="ph">${db.customers.map(x=>`<option value="${esc(x.phone)}">${esc(x.name)}</option>`).join('')}</datalist>
+ ${sale.lines.map((l,i)=>`<div class="ln"><span>${esc(l.name)}</span><select aria-label="Staff" onchange="sale.lines[${i}].staff=this.value">${opts(db.staff.map(s=>[s.id,s.name]),l.staff)||'<option value="">No staff</option>'}</select><input type="number" min="1" aria-label="Quantity" value="${l.qty}" onchange="sale.lines[${i}].qty=Math.max(1,+this.value||1);vSale()"><input type="number" min="0" aria-label="Price" value="${l.price}" onchange="sale.lines[${i}].price=+this.value||0;vSale()"><button aria-label="Remove" onclick="sale.lines.splice(${i},1);vSale()">×</button></div>`).join('')||'<p class="mut">Add a service or product below.</p>'}
+ <div class="f"><select onchange="addL(this.value)"><option value="">+ Add service or product</option><optgroup label="Services">${db.services.map(s=>`<option value="s${s.id}">${esc(s.name)} · ${m(s.price)}</option>`).join('')}</optgroup><optgroup label="Products">${db.products.map(p=>`<option value="p${p.id}">${esc(p.name)} · ${m(p.price)}</option>`).join('')}</optgroup><optgroup label="Packages">${db.pk.map(p=>`<option value="k${p.id}">${esc(p.name)} · ${m(p.price)}</option>`).join('')}</optgroup><optgroup label="Memberships">${db.mem.map(p=>`<option value="m${p.id}">${esc(p.name)} · ${m(p.price)}</option>`).join('')}</optgroup><optgroup label="Prepaid wallets">${db.pp.map(p=>`<option value="w${p.id}">${esc(p.name)} · ${m(p.price)}</option>`).join('')}</optgroup></select></div>
+ <div class="chips">${freq.map(s=>`<button onclick="addL('s${s.id}')">+ ${esc(s.name)}</button>`).join('')}</div>
+ <div class="f c2"><label>Tip for staff (₹)<input type="number" min="0" value="${sale.tip||''}" onchange="sale.tip=+this.value||0"></label><label>Booking note<input value="${esc(sale.note)}" oninput="sale.note=this.value"></label></div></section>
+ <section class="box"><h3>Checkout summary</h3><div class="tot"><div><span>Subtotal</span><span>${m(c.sub)}</span></div><div><span>Discount</span><span>−${m(c.disc)}</span></div>${db.salon.gst?`<div><span>GST ${db.salon.gst}%</span><span>${m(c.tax)}</span></div>`:''}<div class="g"><span>Final amount</span><span>${m(c.total)}</span></div></div>
+ <div class="f c2"><select onchange="sale.dt=this.value;vSale()">${opts([['fix','Discount ₹'],['%','Discount %']],sale.dt)}</select><input type="number" min="0" placeholder="Discount" value="${sale.dv||''}" onchange="sale.dv=+this.value||0;vSale()"></div>
+ ${cu&&db.loy.on&&cu.points?`<label>Redeem points (${cu.points} available)<input type="number" min="0" max="${cu.points}" value="${sale.rp||''}" onchange="sale.rp=+this.value||0;vSale()"></label>`:''}<div class="seg">${['Paid','Partial','Unpaid'].map(x=>`<button class="${sale.status==x?'on2':''}" onclick="sale.status='${x}';vSale()">${x}</button>`).join('')}</div>
+ ${sale.status=='Partial'?`<input type="number" min="0" placeholder="Amount received now" value="${sale.paid||''}" onchange="sale.paid=+this.value||0">`:''}
+ ${sale.status!='Unpaid'?`<div class="seg">${['Cash','UPI','Card',...(cu&&cu.wallet?['Wallet']:[])].map(x=>`<button class="${sale.mode==x?'on2':''}" onclick="sale.mode='${x}';vSale()">${x}</button>`).join('')}</div>`:''}
+ <div class="f c2"><button onclick="sale=fresh();vSale()">Reset</button><button class="pri" onclick="checkout()">Checkout</button></div></section></div>`)
+}
+function checkout(){
+ if(!sale.lines.length)return alert('Add at least one item.');
+ const cu0=db.customers.find(x=>sale.phone&&x.phone==sale.phone),rp=Math.min(sale.rp||0,cu0?cu0.points||0:0),c=calc(sale.lines,sale.dt,sale.dv,rp*db.loy.val),paid=sale.status=='Paid'?c.total:sale.status=='Partial'?Math.min(c.total,+sale.paid||0):0;
+ if(sale.lines.some(l=>'kmw'.includes(l.k))&&!(cu0||sale.name||sale.phone))return alert('Enter a customer for packages, memberships and prepaid wallets.');
+ if(sale.status=='Partial'&&!paid)return alert('Enter the amount received.');
+ let cu=db.customers.find(x=>sale.phone&&x.phone==sale.phone);
+ if(!cu&&(sale.name||sale.phone)){cu={id:nid(),name:sale.name||'Customer',phone:sale.phone,dob:''};db.customers.push(cu)}
+ const b={no:db.next++,day:T(),at:new Date().toISOString(),cid:cu?cu.id:0,cust:cu?cu.name:'',phone:cu?cu.phone:'',lines:sale.lines.map(l=>({...l})),...c,tip:sale.tip,note:sale.note,pays:paid?[{day:T(),mode:sale.mode,amt:paid}]:[]};
+ b.lines.filter(l=>l.k=='p').forEach(l=>{const p=db.products.find(x=>x.id==l.id);if(p)p.stock-=l.qty});
+ if(cu){cu.points=cu.points||0;cu.wallet=cu.wallet||0;cu.pkgs=cu.pkgs||[];
+  if(rp){cu.points-=rp;b.redeemed=rp*db.loy.val}
+  if(sale.mode=='Wallet'&&paid){const w=Math.min(cu.wallet,paid);cu.wallet-=w;b.pays[0].amt=w}
+  b.lines.forEach(l=>{if(l.k=='k')cu.pkgs.push({name:l.name,left:((db.pk.find(x=>x.id==l.id)||{}).sessions||1)*l.qty});if(l.k=='m'){const mm=db.mem.find(x=>x.id==l.id)||{days:30,disc:0};cu.mem={name:l.name,until:new Date(Date.now()+mm.days*864e5).toLocaleDateString('en-CA'),disc:mm.disc}}if(l.k=='w')cu.wallet+=(l.price+((db.pp.find(x=>x.id==l.id)||{}).bonus||0))*l.qty});
+  if(db.loy.on)cu.points+=Math.floor(c.total/100*db.loy.earn)}
+ db.bills.unshift(b);save();sale=fresh();vSale();rcpt(b)
+}
+function rcpt(b){
+ const L=(a,c)=>`<div class="l"><span>${a}</span><span>${c}</span></div>`,d=new Date(b.at);
+ $('#receipt').innerHTML=`<div style="text-align:center"><b style="font-size:15px">${esc(db.salon.name)}</b><br>${esc(db.salon.addr)}<br>${esc(db.salon.phone)}</div><hr>`+L('Bill #'+b.no,d.toLocaleDateString('en-IN'))+(b.cust?`<div>${esc(b.cust)} ${esc(b.phone)}</div>`:'')+'<hr>'+b.lines.map(l=>L(esc(l.name)+' x'+l.qty,m(l.price*l.qty))).join('')+'<hr>'+L('Subtotal',m(b.sub))+(b.disc?L('Discount','−'+m(b.disc)):'')+(b.tax?L('GST',m(b.tax)):'')+`<div class="l"><b>Total</b><b>${m(b.total)}</b></div>`+L('Paid',m(paidOf(b)))+(dueOf(b)>0?L('Due',m(dueOf(b))):'')+'<hr><div style="text-align:center">Thank you, visit again!</div>';
+ setTimeout(()=>window.print(),100)
+}
+
+/* Appointments */
+function vAppt(){
+ const list=db.appts.filter(a=>a.day==st.day).sort((a,b)=>a.time<b.time?-1:1),sf=db.staff.length?db.staff:[{id:0,name:'Unassigned'}];
+ out(`<div class="bar"><h2>Appointments</h2><input type="date" style="width:auto" value="${st.day}" onchange="st.day=this.value||T();vAppt()"></div><section class="box"><div class="f c5"><input id="an" placeholder="Name"><input id="ap" placeholder="Mobile"><select id="as">${opts(db.services.map(s=>[s.id,s.name]))}</select><select id="af">${opts(sf.map(s=>[s.id,s.name]))}</select><input id="at" type="time" value="10:00"><button class="pri" onclick="addAp()">Book</button></div></section>
+ <div class="cols">${sf.map(s=>`<section class="box"><h3>${esc(s.name)}</h3>${list.filter(a=>a.staff==s.id).map(a=>`<div class="ap ${a.st}"><b>${a.time}</b> ${esc(a.name)}<div class="mut">${esc(svcName(a.svc))} · ${a.st}</div><button onclick="apSt(${a.id},'Started')">Start</button> <button onclick="apBill(${a.id})">Bill</button> <button onclick="apSt(${a.id},'No-show')">No-show</button> <button aria-label="Delete" onclick="del('appts',${a.id})">×</button></div>`).join('')||'<p class="mut">Free</p>'}</section>`).join('')}</div>`)
+}
+function addAp(){const n=$('#an').value.trim();if(!n)return alert('Enter the customer name.');db.appts.push({id:nid(),day:st.day,name:n,phone:$('#ap').value.trim(),svc:+$('#as').value,staff:+$('#af').value,time:$('#at').value||'10:00',st:'Scheduled'});save();vAppt()}
+function apSt(i,s){db.appts.find(a=>a.id==i).st=s;save();vAppt()}
+function apBill(i){const a=db.appts.find(x=>x.id==i);sale=fresh();sale.name=a.name;sale.phone=a.phone;v='sale';addL('s'+a.svc);if(sale.lines[0])sale.lines[0].staff=a.staff||sale.lines[0].staff;a.st='Billed';save();render()}
+
+/* Customers */
+function vCust(){
+ const q=st.q.toLowerCase(),rows=db.customers.filter(c=>(c.name+c.phone).toLowerCase().includes(q)).map(c=>{const bs=live().filter(b=>b.cid==c.id);return[esc(c.name),esc(c.phone),esc(c.dob||''),bs.length,m(sum(bs,b=>b.total)),m(sum(bs,dueOf)),planCell(c),`<button aria-label="Delete" onclick="del('customers',${c.id})">×</button>`]});
+ out(`<h2>Customers</h2><section class="box"><div class="f c5"><input id="cn" placeholder="Name"><input id="cp" placeholder="Mobile"><label>Birthday<input id="cd" type="date"></label><label>Source<select id="cs">${['Walk-in','Instagram','Google','Facebook','Referral','Other'].map(x=>`<option>${x}</option>`).join('')}</select></label><label>Referred by (mobile)<input id="cr2"></label><button class="pri" onclick="addC()">Add customer</button></div></section><div class="f"><input placeholder="Search name or mobile" value="${esc(st.q)}" onchange="st.q=this.value;vCust()"></div>${tbl(['Name','Mobile','Birthday','Visits','Spent','Due','Plans',''],rows)}`)
+}
+function addC(){const n=$('#cn').value.trim();if(!n)return;db.customers.push({id:nid(),name:n,phone:$('#cp').value.trim(),dob:$('#cd').value,src:$('#cs').value,ref:$('#cr2').value.trim()});save();vCust()}
+
+/* Staff */
+const CY=['','P','A','L','WO'];
+function vStaff(){
+ const tabs=`<div class="seg" style="max-width:420px">${[['list','Staff list'],['att','Attendance'],['pay','Payroll']].map(t=>`<button class="${st.sub==t[0]?'on2':''}" onclick="st.sub='${t[0]}';vStaff()">${t[1]}</button>`).join('')}</div>`;
+ const [y,mo]=st.mon.split('-').map(Number),n=new Date(y,mo,0).getDate();let h='';
+ if(st.sub=='list')h=`<section class="box"><div class="f c5"><input id="sn" placeholder="Name"><input id="ss" type="number" min="0" placeholder="Monthly salary"><input id="si" type="number" min="0" placeholder="Incentive %"><button class="pri" onclick="addS()">Add staff</button></div></section>`+tbl(['Name','Salary','Incentive %',''],db.staff.map(s=>[esc(s.name),m(s.salary),s.inc+'%',`<button aria-label="Delete" onclick="del('staff',${s.id})">×</button>`]));
+ if(st.sub=='att'){const days=[...Array(n).keys()].map(i=>i+1);h=`<div class="bar"><span class="mut">Tap a cell to change: P present, A absent, L leave, WO week off.</span>${monIn()}</div>`+tbl(['Staff',...days,'P','A'],db.staff.map(s=>{const cs=days.map(d=>db.att[`${st.mon}-${String(d).padStart(2,'0')}|${s.id}`]||'');return[esc(s.name),...days.map((d,i)=>`<button class="at ${cs[i]}" onclick="cyc('${st.mon}-${String(d).padStart(2,'0')}',${s.id})">${cs[i]||'·'}</button>`),cs.filter(x=>x=='P').length,cs.filter(x=>x=='A').length]}))}
+ if(st.sub=='pay')h=`<div class="bar"><span class="mut">Absent days are deducted from salary. Incentive is on the staff member’s sales for the month.</span>${monIn()}</div>`+tbl(['Staff','Salary','Absent','Deduction','Sales','Incentive','Pay'],db.staff.map(s=>{const a=Array.from({length:n},(_,i)=>db.att[`${st.mon}-${String(i+1).padStart(2,'0')}|${s.id}`]).filter(x=>x=='A').length,ded=s.salary/n*a,sales=sum(live().filter(b=>b.day.slice(0,7)==st.mon).flatMap(b=>b.lines).filter(l=>l.staff==s.id),l=>l.price*l.qty),inc=sales*s.inc/100;return[esc(s.name),m(s.salary),a,m(ded),m(sales),m(inc),`<b>${m(s.salary-ded+inc)}</b>`]}));
+ out(`<h2>Staff</h2>${tabs}${h}`)
+}
+function addS(){const n=$('#sn').value.trim();if(!n)return;db.staff.push({id:nid(),name:n,salary:+$('#ss').value||0,inc:+$('#si').value||0});save();vStaff()}
+function cyc(d,s){const k=d+'|'+s;db.att[k]=CY[(CY.indexOf(db.att[k]||'')+1)%5];save();vStaff()}
+
+/* Inventory */
+function vStock(){
+ out(`<h2>Inventory</h2><section class="box"><div class="f c5"><input id="pn" placeholder="Product name"><input id="pp" type="number" min="0" placeholder="Price"><input id="pq" type="number" min="0" placeholder="Stock"><input id="pm" type="number" min="0" placeholder="Low-stock alert at"><button class="pri" onclick="addP()">Add product</button></div></section>`+tbl(['Product','Price','Stock','Alert at',''],db.products.map(p=>[esc(p.name),m(p.price),`<input type="number" style="width:80px" value="${p.stock}" onchange="db.products.find(x=>x.id==${p.id}).stock=+this.value||0;save();vStock()"> ${p.stock<=p.min?'<b class="bad">Low</b>':''}`,p.min,`<button aria-label="Delete" onclick="del('products',${p.id})">×</button>`])))
+}
+function addP(){const n=$('#pn').value.trim();if(!n)return;db.products.push({id:nid(),name:n,price:+$('#pp').value||0,stock:+$('#pq').value||0,min:+$('#pm').value||0});save();vStock()}
+
+/* Cash register */
+function vCash(){
+ const d=st.day,tx=[];
+ live().forEach(b=>b.pays.filter(p=>p.day==d&&p.mode=='Cash').forEach(p=>tx.push(['Cash in','Bill #'+b.no,p.amt,0])));
+ db.cash.filter(c=>c.day==d).forEach(c=>tx.push([c.type=='in'?'Cash in':c.type=='out'?'Cash out':'Bank deposit',esc(c.note),c.amt,c.id]));
+ db.exp.filter(e=>e.day==d&&e.mode=='Cash').forEach(e=>tx.push(['Cash out','Expense: '+esc(e.name),e.amt,0]));
+ const tot=t=>sum(tx.filter(x=>x[0]==t),x=>x[2]),op=db.open[d]||0,exp=op+tot('Cash in')-tot('Cash out')-tot('Bank deposit');
+ out(`<div class="bar"><h2>Cash Register</h2><input type="date" style="width:auto" value="${d}" onchange="st.day=this.value||T();vCash()"></div><section class="box"><div class="f c5"><label>Opening balance (₹)<input type="number" min="0" value="${op||''}" onchange="db.open['${d}']=+this.value||0;save();vCash()"></label></div></section>
+ <div class="kps">${card('Cash in',m(tot('Cash in')),'ok')}${card('Cash out',m(tot('Cash out')),'bad')}${card('Bank deposits',m(tot('Bank deposit')),'wn')}${card('Expected balance',m(exp))}</div>
+ <section class="box"><div class="f c5"><select id="ct"><option value="in">Cash in</option><option value="out">Cash out</option><option value="bank">Bank deposit</option></select><input id="ca" type="number" min="0" placeholder="Amount"><input id="cr" placeholder="Reason or notes"><button class="pri" onclick="addCash()">Add entry</button></div></section>${tbl(['Type','Reason','Amount',''],tx.map(x=>[x[0],x[1],m(x[2]),x[3]?`<button aria-label="Delete" onclick="del('cash',${x[3]})">×</button>`:'']))}`)
+}
+function addCash(){const a=+$('#ca').value;if(!a)return;db.cash.push({id:nid(),day:st.day,type:$('#ct').value,amt:a,note:$('#cr').value});save();vCash()}
+
+/* Expense */
+function vExp(){
+ const all=db.exp.filter(e=>e.day.slice(0,7)==st.mon),cats=[...new Set(db.exp.map(e=>e.cat))],rows=all.filter(e=>!st.cat||e.cat==st.cat),by={};all.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amt);const mx=Math.max(1,...Object.values(by));
+ out(`<div class="bar"><h2>Expense</h2>${monIn()}</div><section class="box"><div class="f c5"><input id="ed" type="date" value="${T()}"><input id="ec" list="cl" placeholder="Category"><datalist id="cl">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><input id="en" placeholder="Expense name"><input id="ea" type="number" min="0" placeholder="Amount"><select id="em"><option>Cash</option><option>Online</option><option>Card</option></select><button class="pri" onclick="addE()">Add expense</button></div></section>
+ <section class="box"><h3>Total: ${m(sum(all,e=>e.amt))}</h3>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([k,x])=>`<div style="display:grid;grid-template-columns:140px 1fr 90px;gap:8px;align-items:center"><span>${esc(k)}</span><div class="bb" style="width:${x/mx*100}%"></div><span class="r">${m(x)}</span></div>`).join('')}</section>
+ <div class="f"><select onchange="st.cat=this.value;vExp()"><option value="">All categories</option>${cats.map(c=>`<option ${c==st.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div>${tbl(['Date','Category','Name','Mode','Amount',''],rows.map(e=>[e.day,esc(e.cat),esc(e.name),e.mode,m(e.amt),`<button aria-label="Delete" onclick="del('exp',${e.id})">×</button>`]))}`)
+}
+function addE(){const a=+$('#ea').value;if(!a)return alert('Enter the amount.');db.exp.push({id:nid(),day:$('#ed').value||T(),cat:$('#ec').value.trim()||'General',name:$('#en').value.trim(),amt:a,mode:$('#em').value});save();vExp()}
+
+/* Reports */
+function collect(no){const b=db.bills.find(x=>x.no==no),a=+prompt('Amount received? (due '+dueOf(b)+')');if(!a)return;const md=prompt('Mode: Cash, UPI or Card','Cash')||'Cash';b.pays.push({day:T(),mode:md,amt:Math.min(a,dueOf(b))});save();render()}
+function delBill(no){if(confirm('Delete bill #'+no+'?')){const b=db.bills.find(x=>x.no==no);b.del=1;b.lines.filter(l=>l.k=='p').forEach(l=>{const p=db.products.find(x=>x.id==l.id);if(p)p.stock+=l.qty});save();render()}}
+function vRep(){
+ const R=[['daily','Daily sales'],['items','Sales by item'],['staff','Staff sales'],['disc','Discounts'],['dues','Dues'],['bills','List of bills'],['vip','VIP customers'],['pl','Profit and loss']],mb=live().filter(b=>b.day.slice(0,7)==st.mon);let h='';
+ if(st.rep=='daily'){const days=[...new Set([...mb.map(b=>b.day),...db.exp.filter(e=>e.day.slice(0,7)==st.mon).map(e=>e.day)])].sort();h=tbl(['Date','Bills','Sales','Collected','Expenses','Net'],days.map(d=>{const bs=mb.filter(b=>b.day==d),c=sum(live().flatMap(b=>b.pays).filter(p=>p.day==d),p=>p.amt),e=sum(db.exp.filter(x=>x.day==d),x=>x.amt);return[d,bs.length,m(sum(bs,b=>b.total)),m(c),m(e),m(c-e)]}))}
+ if(st.rep=='items'){const a={};mb.flatMap(b=>b.lines).forEach(l=>{a[l.name]=a[l.name]||[0,0];a[l.name][0]+=l.qty;a[l.name][1]+=l.price*l.qty});h=tbl(['Item','Qty','Revenue'],Object.entries(a).sort((x,y)=>y[1][1]-x[1][1]).map(([k,x])=>[esc(k),x[0],m(x[1])]))}
+ if(st.rep=='staff')h=tbl(['Staff','Bills','Items sold','Sales'],db.staff.map(s=>{const ls=mb.flatMap(b=>b.lines.filter(l=>l.staff==s.id).map(l=>({b:b.no,q:l.qty,a:l.price*l.qty})));return[esc(s.name),new Set(ls.map(l=>l.b)).size,sum(ls,l=>l.q),m(sum(ls,l=>l.a))]}));
+ if(st.rep=='disc'){const d=mb.filter(b=>b.disc>0);h=`<p><b>Total discount: ${m(sum(d,b=>b.disc))}</b></p>`+tbl(['Bill','Date','Customer','Discount'],d.map(b=>[b.no,b.day,esc(b.cust||'Walk-in'),m(b.disc)]))}
+ if(st.rep=='dues')h=tbl(['Bill','Date','Customer','Total','Paid','Due',''],live().filter(b=>dueOf(b)>0).map(b=>[b.no,b.day,esc(b.cust||'Walk-in'),m(b.total),m(paidOf(b)),`<b class="bad">${m(dueOf(b))}</b>`,`<button onclick="collect(${b.no})">Collect</button>`]),'No pending dues.');
+ if(st.rep=='bills')h=tbl(['Bill','Date','Customer','Items','Total','Paid',''],mb.map(b=>[b.no,b.day,esc(b.cust||'Walk-in'),esc(b.lines.map(l=>l.name).join(', ')),m(b.total),m(paidOf(b)),`<button onclick="rcpt(db.bills.find(x=>x.no==${b.no}))">Print</button> <button onclick="guard('edit',${b.no})">Edit</button> <button aria-label="Delete" onclick="guard('del',${b.no})">×</button>`]));
+ if(st.rep=='vip'){const t=db.customers.map(c=>[c,sum(live().filter(b=>b.cid==c.id),b=>b.total)]).sort((a,b)=>b[1]-a[1]),k=t.slice(0,Math.max(1,Math.ceil(t.length*.2))),tt=sum(t,x=>x[1])||1;h=`<p class="mut">Your top 20% of customers bring ${Math.round(sum(k,x=>x[1])/tt*100)}% of all revenue.</p>`+tbl(['Customer','Mobile','Spent'],k.map(x=>[esc(x[0].name),esc(x[0].phone),m(x[1])]))}
+ if(st.rep=='pl'){const inc=sum(live().flatMap(b=>b.pays).filter(p=>p.day.slice(0,7)==st.mon),p=>p.amt),ex=db.exp.filter(e=>e.day.slice(0,7)==st.mon),by={};ex.forEach(e=>by[e.cat]=(by[e.cat]||0)+e.amt);h=tbl(['Item','Amount'],[['<b>Income collected</b>',`<b class="ok">${m(inc)}</b>`],...Object.entries(by).map(([k,x])=>[esc(k),m(-x)]),['<b>Net profit</b>',`<b>${m(inc-sum(ex,e=>e.amt))}</b>`]])}
+ out(`<div class="bar"><h2>Reports</h2>${monIn()}</div><div class="chips">${R.map(r=>`<button class="${st.rep==r[0]?'on2':''}" onclick="st.rep='${r[0]}';vRep()">${r[1]}</button>`).join('')}</div>${h}`)
+}
+
+/* Plans */
+const planCell=c=>[c.wallet?`Wallet ${m(c.wallet)}`:'',c.points?`${c.points} pts`:'',c.mem&&c.mem.until>=T()?`${esc(c.mem.name)} till ${c.mem.until}`:'',...(c.pkgs||[]).map((p,i)=>p.left>0?`${esc(p.name)}: ${p.left} left <button onclick="useP(${c.id},${i})">Use</button>`:'')].filter(Boolean).join('<br>');
+function useP(cid,i){const p=db.customers.find(x=>x.id==cid).pkgs[i];if(p&&p.left>0){p.left--;save();vCust()}}
+const PS=[['pk','Packages',[['name','Name'],['price','Price','n'],['sessions','Sessions','n']]],['mem','Memberships',[['name','Name'],['price','Price','n'],['days','Valid days','n'],['disc','Discount %','n']]],['pp','Prepaid wallets',[['name','Name'],['price','Customer pays ₹','n'],['bonus','Bonus ₹','n']]]];
+const planSets=()=>PS.map(([k,t,f])=>`<section class="box"><h3>${t}</h3>${db[k].map(x=>`<div class="f c5">${f.map(([a,l,n])=>`<input aria-label="${l}" title="${l}" ${n?'type="number" min="0"':''} value="${esc(x[a])}" onchange="setP('${k}',${x.id},'${a}',this.value,${!!n})">`).join('')}<button aria-label="Delete" onclick="del('${k}',${x.id})">×</button></div>`).join('')}<div class="f c5">${f.map(([a,l,n])=>`<input id="n_${k}_${a}" placeholder="${l}" ${n?'type="number" min="0"':''}>`).join('')}<button class="pri" onclick="addPS('${k}')">Add</button></div></section>`).join('')+`<section class="box"><h3>Loyalty program</h3><div class="f c5"><label>Status<select onchange="db.loy.on=+this.value;save()">${opts([[0,'Off'],[1,'On']],db.loy.on)}</select></label><label>Points per ₹100 spent<input type="number" min="0" value="${db.loy.earn}" onchange="db.loy.earn=+this.value||0;save()"></label><label>₹ value of 1 point<input type="number" min="0" value="${db.loy.val}" onchange="db.loy.val=+this.value||0;save()"></label></div></section>`;
+function setP(k,i,a,v,n){db[k].find(x=>x.id==i)[a]=n?(+v||0):v.trim();save()}
+function addPS(k){const f=PS.find(x=>x[0]==k)[2],o={id:nid()};f.forEach(([a,l,n])=>{const v=$('#n_'+k+'_'+a).value;o[a]=n?(+v||0):v.trim()});if(!o.name)return;db[k].push(o);save();vSet()}
+
+/* Marketing */
+const MK=[['birth','Birthday messages','Happy birthday {name}! Enjoy a special treat at {salon} this week.'],['win','Win-back messages','Hi {name}, we miss you at {salon}! Book your next visit and get a surprise offer.'],['rev','Review requests','Hi {name}, thank you for visiting {salon}. Please share your feedback with us!'],['loy','Loyalty messages','Hi {name}, you have {points} loyalty points at {salon}. Redeem them on your next visit!'],['care','Post-care messages','Hi {name}, thank you for visiting {salon}. Please call us if you have any questions about your service.'],['rem','Service reminders','Hi {name}, it is time for your next service at {salon}. Call us to book your slot!'],['camp','Marketing campaigns','Hi {name}, special offer at {salon} this week. Book now!']];
+const lastVisit=c=>live().filter(b=>b.cid==c.id).map(b=>b.day).sort().pop()||'',ago=d=>d?Math.floor((Date.now()-new Date(d))/864e5):9999,nd=i=>new Date(Date.now()+i*864e5).toLocaleDateString('en-CA');
+function target(k){const up=[...Array(8).keys()].map(i=>nd(i).slice(5));return db.customers.filter(c=>c.phone).filter(c=>{const lv=lastVisit(c),a=ago(lv);return({birth:()=>c.dob&&up.includes(c.dob.slice(5)),win:()=>lv&&a>45,rev:()=>lv==T(),loy:()=>c.points>0,care:()=>lv&&a<=1,rem:()=>lv&&a>=30&&a<=45,camp:()=>true})[k]()})}
+const wa=(c,tp)=>{let p=c.phone.replace(/\D/g,'');if(p.length==10)p='91'+p;return'https://wa.me/'+p+'?text='+encodeURIComponent(tp.replace(/\{name\}/g,c.name).replace(/\{salon\}/g,db.salon.name).replace(/\{points\}/g,c.points||0))};
+function vMkt(){
+ const k=st.mk||'birth',t=MK.find(x=>x[0]==k),tp=db.tpl[k]||t[2],list=target(k);
+ out(`<h2>Marketing</h2><div class="chips">${MK.map(x=>`<button class="${k==x[0]?'on2':''}" onclick="st.mk='${x[0]}';vMkt()">${x[1]}</button>`).join('')}</div><section class="box"><h3>Message template</h3><textarea rows="3" onchange="db.tpl['${k}']=this.value;save();vMkt()">${esc(tp)}</textarea><p class="mut">You can use {name}, {salon} and {points}. Each message opens in WhatsApp for you to press send.</p></section>`+tbl(['Customer','Mobile','Last visit','Status',''],list.map(c=>{const key=k+'|'+c.id+'|'+T().slice(0,7);return[esc(c.name),esc(c.phone),lastVisit(c)||'—',db.sent[key]?'<b class="ok">Sent</b>':'Pending',`<a href="${wa(c,tp)}" target="_blank" rel="noopener" onclick="db.sent['${key}']=1;save();setTimeout(vMkt,300)">Send on WhatsApp</a>`]}),'No customers match yet.'))
+}
+
+/* Assets */
+function vAsset(){
+ out(`<h2>Asset Management</h2><section class="box"><div class="f c5"><input id="an2" placeholder="Asset name"><input id="ac" type="number" min="0" placeholder="Cost"><label>Bought on<input id="ab" type="date"></label><label>Next maintenance<input id="am" type="date"></label><button class="pri" onclick="addA()">Add asset</button></div></section>`+tbl(['Asset','Cost','Bought','Maintenance due',''],db.assets.map(a=>[esc(a.name),m(a.cost),a.bought||'',a.due?(a.due<T()?`<b class="bad">${a.due} (overdue)</b>`:a.due):'',`<button aria-label="Delete" onclick="del('assets',${a.id})">×</button>`])))
+}
+function addA(){const n=$('#an2').value.trim();if(!n)return;db.assets.push({id:nid(),name:n,cost:+$('#ac').value||0,bought:$('#ab').value,due:$('#am').value});save();vAsset()}
+
+/* Manager corner */
+const CHK=[['Count and record opening cash balance','Turn on lights, AC and equipment','Check today’s appointments and assign staff','Clean reception and waiting area','Confirm all staff have arrived'],['Count closing cash and make bank deposit','Clean and sanitise tools','Update stock and expenses','Switch off lights, AC and equipment']];
+function vMgr(){
+ const t=T(),y=nd(-1),rev=d=>sum(live().flatMap(b=>b.pays).filter(p=>p.day==d),p=>p.amt),bt=live().filter(b=>b.day==t),ck=db.chk[t]=db.chk[t]||{},up=[...Array(8).keys()].map(i=>nd(i).slice(5)),n7=nd(7);
+ const bd=db.customers.filter(c=>c.dob&&up.includes(c.dob.slice(5))),cu=new Set(bt.map(b=>b.cid)),ret=[...cu].filter(i=>i&&live().some(b=>b.cid==i&&b.day<t)).length,low=db.products.filter(p=>p.stock<=p.min),ex=db.customers.filter(c=>c.mem&&c.mem.until>=t&&c.mem.until<=n7),ab=db.staff.filter(s=>['A','L'].includes(db.att[t+'|'+s.id]));
+ out(`<h2>Hello, ${esc(db.salon.name)}!</h2><div class="kps">${card('Today’s bookings',db.appts.filter(a=>a.day==t).length)}${card('Upcoming (7 days)',db.appts.filter(a=>a.day>t&&a.day<=n7).length)}${card('Low stock',low.length,'bad')}${card('Pending dues',m(sum(live(),dueOf)),'wn')}${card('Revenue today',m(rev(t)),'ok')}${card('Yesterday',m(rev(y)))}${card('Customers today',cu.size)}${card('Returning rate',(cu.size?Math.round(ret/cu.size*100):0)+'%')}</div>
+ <div class="g2"><section class="box"><h3>Birthdays (next 7 days)</h3>${bd.map(c=>`<div>${esc(c.name)} · ${c.dob.slice(5)}</div>`).join('')||'<p class="mut">None this week</p>'}</section><section class="box"><h3>Expiring memberships</h3>${ex.map(c=>`<div>${esc(c.name)} · ${c.mem.until}</div>`).join('')||'<p class="mut">None expiring soon</p>'}</section>
+ ${['Morning','Closing'].map((n,s)=>`<section class="box"><h3>${n} checklist (${CHK[s].filter((_,i)=>ck[s+'_'+i]).length}/${CHK[s].length})</h3>${CHK[s].map((x,i)=>`<label style="display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)"><input type="checkbox" style="width:auto" ${ck[s+'_'+i]?'checked':''} onchange="db.chk['${t}']['${s}_${i}']=this.checked;save();vMgr()">${x}</label>`).join('')}</section>`).join('')}
+ <section class="box"><h3>To-dos and maintenance</h3>${db.tasks.map(x=>`<div style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto" ${x.done?'checked':''} onchange="db.tasks.find(y=>y.id==${x.id}).done=this.checked;save();vMgr()"><span ${x.done?'class="mut"':''}>${esc(x.text)}</span><button aria-label="Delete" onclick="del('tasks',${x.id})">×</button></div>`).join('')||'<p class="mut">No to-dos. Nice and clear!</p>'}<div class="f c2" style="grid-template-columns:1fr 80px"><input id="tk" placeholder="Add to-do"><button class="pri" onclick="addT()">Add</button></div></section>
+ <section class="box"><h3>Staff absent or on leave today</h3>${ab.map(s=>`<div>${esc(s.name)} · ${db.att[t+'|'+s.id]=='A'?'Absent':'Leave'}</div>`).join('')||'<p class="mut">All staff present today</p>'}</section></div>`)
+}
+function addT(){const x=$('#tk').value.trim();if(!x)return;db.tasks.push({id:nid(),text:x,done:0});save();vMgr()}
+
+/* OTP guard for editing or deleting bills */
+const ownerSet=()=>`<section class="box"><h3>Owner phone numbers (for OTP)</h3><p class="mut">An OTP is needed to edit, delete or restore a bill. It is sent to the number you choose, on WhatsApp.</p>${db.ph.map(p=>`<div class="f" style="grid-template-columns:1fr 1fr 36px"><span>${esc(p.label)}</span><span>${esc(p.phone)}</span><button aria-label="Delete" onclick="del('ph',${p.id})">×</button></div>`).join('')}<div class="f" style="grid-template-columns:1fr 1fr 80px"><input id="pl" placeholder="Name (for example Owner)"><input id="pn2" inputmode="tel" placeholder="10-digit mobile number"><button class="pri" onclick="addPh()">Add</button></div></section>`;
+function addPh(){const p=$('#pn2').value.replace(/\D/g,'').slice(-10);if(p.length!=10)return alert('Enter a 10-digit mobile number.');db.ph.push({id:nid(),label:$('#pl').value.trim()||'Owner',phone:p});save();vSet()}
+let otp=null;
+const ACT={del:'delete',res:'restore',edit:'edit'};
+const modal=h=>{const d=document.createElement('div');d.id='otpm';d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:50;padding:16px';d.innerHTML=h;document.body.appendChild(d)};
+function guard(act,no){
+ if(!db.ph.length){alert('Add at least one owner phone number in Settings first.');return}
+ const a=new Uint32Array(1);crypto.getRandomValues(a);otp={act,no,code:String(a[0]%900000+100000),exp:Date.now()+3e5,tries:0};
+ modal(`<div class="box" style="max-width:360px;width:100%;margin:0"><h3>OTP needed to ${ACT[act]} bill #${no}</h3><label>Send OTP to<select id="otn">${db.ph.map(p=>`<option value="${p.phone}">${esc(p.label)} · ******${p.phone.slice(-4)}</option>`).join('')}</select></label><div class="f"><button class="pri" onclick="sendOtp()">Send OTP on WhatsApp</button><input id="otc" inputmode="numeric" maxlength="6" placeholder="Enter the 6-digit OTP"><button class="pri" onclick="checkOtp()">Verify</button><button onclick="closeOtp()">Cancel</button></div><p class="mut">The OTP is valid for 5 minutes.</p></div>`)
+}
+function sendOtp(){window.open('https://wa.me/91'+$('#otn').value+'?text='+encodeURIComponent('OTP to '+ACT[otp.act]+' bill #'+otp.no+' at '+db.salon.name+': '+otp.code+'. Valid for 5 minutes. Do not share.'),'_blank','noopener')}
+function closeOtp(){const d=$('#otpm');if(d)d.remove();otp=null}
+function checkOtp(){
+ if(!otp)return;
+ if(Date.now()>otp.exp){alert('OTP expired. Please send a new one.');return closeOtp()}
+ if($('#otc').value.trim()!==otp.code){if(++otp.tries>=3){alert('Too many wrong tries.');return closeOtp()}return alert('Wrong OTP.')}
+ const{act,no}=otp;closeOtp();if(act=='del')delBill(no);else if(act=='res')resBill(no);else editBill(no)
+}
+function resBill(no){const b=db.bills.find(x=>x.no==no);b.del=0;b.lines.filter(l=>l.k=='p').forEach(l=>{const p=db.products.find(x=>x.id==l.id);if(p)p.stock-=l.qty});save();render()}
+function editBill(no){
+ const b=db.bills.find(x=>x.no==no);
+ modal(`<div class="box" style="max-width:520px;width:100%;margin:0;max-height:90vh;overflow:auto"><h3>Edit bill #${no}</h3><div class="f c2"><label>Customer<input id="eb1" value="${esc(b.cust)}"></label><label>Mobile<input id="eb2" value="${esc(b.phone)}"></label></div>${b.lines.map((l,i)=>`<div class="ln" style="grid-template-columns:1fr 60px 90px"><span>${esc(l.name)}</span><input type="number" min="1" aria-label="Quantity" id="eq${i}" value="${l.qty}"><input type="number" min="0" aria-label="Price" id="ep${i}" value="${l.price}"></div>`).join('')}<div class="f c2"><label>Discount (₹)<input type="number" min="0" id="eb3" value="${b.disc}"></label><label>Note<input id="eb4" value="${esc(b.note||'')}"></label></div><div class="f c2"><button onclick="closeOtp()">Cancel</button><button class="pri" onclick="saveEdit(${no})">Save changes</button></div></div>`)
+}
+function saveEdit(no){
+ const b=db.bills.find(x=>x.no==no);
+ b.lines.forEach((l,i)=>{const q=Math.max(1,+$('#eq'+i).value||1);if(l.k=='p'){const p=db.products.find(x=>x.id==l.id);if(p)p.stock-=q-l.qty}l.qty=q;l.price=+$('#ep'+i).value||0});
+ b.cust=$('#eb1').value.trim();b.phone=$('#eb2').value.trim();b.note=$('#eb4').value;
+ const sub=sum(b.lines,l=>l.price*l.qty),disc=Math.min(sub,+$('#eb3').value||0),tax=(sub-disc)*db.salon.gst/100;
+ Object.assign(b,{sub,disc,tax,total:Math.round(sub-disc+tax)});save();closeOtp();render()
+}
+
+/* Business Analytics */
+const BA={
+money:[['pl','Business Growth & P&L Analysis','Answers “Is my business growing and profitable?” — revenue trends, client growth, expenses and net profit in one view.','📈','#0b2a5b'],['inc','Income Analytics','Cash revenue by day of week — see which weekdays bring the most money, and spot your busy days.','📊','#2f8cf0'],['dss','Daily Sales Summary','Month-at-a-glance register: each day’s sales split by service, product, membership, package and prepaid, with walk-ins, average bill value, expenses and net day income.','🗓','#0b2a5b'],['sal','Sales','Sales performance by item (service, product, package) or by type — revenue, quantity, tax and contribution. Toggle the grouping inside the report.','📊','#2f8cf0'],['dsc','Discounts Given','Track manual, referral and loyalty discounts given to customers, with a staff-wise breakdown of who’s giving the most.','💲','#e0494e'],['exr','Expense Report','View and export a detailed list of all logged expenses, filterable by category.','🧾','#e0494e'],['roas','Marketing ROAS Report','Enter monthly ad spend per channel and measure Return on Ad Spend (ROAS) — see which channels bring the most clients and revenue.','📣','#f5a30a'],['meta','Meta WhatsApp Spend','Enter what Meta billed you for WhatsApp messages this month and see your cost per message.','💬','#2f8cf0']],
+clients:[['ret','Retention Analytics','Are clients coming back? New-client retention, repeat rate, visit frequency, lifetime value, and revenue at risk from lapsing clients.','🔁','#22a559'],['vip','VIP Customer Report','Identify your top 20% spenders driving 80% of revenue. Monitor retention risk and keep your most valuable clients engaged.','⭐','#f5a30a'],['single','Single Visit Client Analysis','Answers “Why aren’t some new clients returning?” by analyzing their first and only visit.','👤','#0b2a5b'],['seg','Customer Segments','View active, churn-risk, and defected clients based on their last visit.','👥','#22a559'],['loy','Loyalty Points Report','View daily loyalty point redemptions, discount given to customers, and identify top redeemers.','⭐','#f5a30a'],['ref','Client Referral Report','Track which clients are referring new customers and measure the success of your referral program.','👍','#0b2a5b']],
+staff:[['ssl','Staff Sales','Each staff member’s total sales, bill count, avg bill value, and a full breakdown of items sold — with drill-down into individual bills.','🧑','#2f8cf0'],['sut','Staff Utilization Report','Analyze staff time utilization, booked vs idle hours, and attendance.','✅','#22a559'],['pay','Staff Payroll','View staff payroll, incentive earnings, deductions and generate payslips.','💲','#0b2a5b']],
+ops:[['bills','List of Bills','All bills in a date range, plus Outstanding Dues and Deleted Bills — switch tabs inside the report.','📋','#0b2a5b'],['apr','Appointment Report','View a detailed list of all appointments, filterable by status, staff, or service.','📅','#f5a30a'],['stk','Inventory & Stock Report','View current stock levels for all retail products and identify items that are running low.','📦','#2f8cf0'],['pkc','Package Clients','Clients with active prepaid packages (balances) or memberships (expiry). Toggle Prepaid / Membership inside the report.','🗂','#f5a30a'],['fcs','Find Clients by Service','Search for a specific service (e.g., ‘Keratin’) to see which customers availed it in a given period.','🔍','#0b2a5b']]};
+const RP={},CH=['Instagram','Google','Facebook','Referral','Other'];
+const F=()=>st.f||T().slice(0,8)+'01',U=()=>st.t||T(),mb=()=>live().filter(b=>b.day.slice(0,7)==st.mon),rb=()=>live().filter(b=>b.day>=F()&&b.day<=U());
+const rangeIn=()=>`<div class="f c2"><label>From<input type="date" value="${F()}" onchange="st.f=this.value;vBA()"></label><label>To<input type="date" value="${U()}" onchange="st.t=this.value;vBA()"></label></div>`;
+const mths=n=>[...Array(n).keys()].map(i=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth()-(n-1-i),1).toLocaleDateString('en-CA').slice(0,7)});
+const clients=()=>db.customers.map(c=>{const bs=live().filter(b=>b.cid==c.id).sort((a,b)=>a.day<b.day?-1:1);return{c,bs,n:bs.length,sp:sum(bs,b=>b.total),first:bs[0],last:bs[bs.length-1]}}).filter(x=>x.n);
+const seg2=(a,k)=>`<div class="seg" style="max-width:420px">${a.map(x=>`<button class="${(st[k]||a[0][0])==x[0]?'on2':''}" onclick="st.${k}='${x[0]}';vBA()">${x[1]}</button>`).join('')}</div>`;
+function vBA(){
+ const tb=st.bt||'money',tabs=[['money','Money'],['clients','Clients'],['staff','Staff'],['ops','Operations']];
+ if(st.br){const r=BA[tb].find(x=>x[0]==st.br);return out(`<div class="bar"><h2>${r[1]}</h2><span><button onclick="copyCsv()">Copy as CSV</button> <button onclick="st.br='';vBA()">← Back</button></span></div><div id="rep">${RP[st.br]()}</div>`)}
+ out(`<h2>Business Analytics</h2>${seg2(tabs,'bt').replace('max-width:420px','max-width:480px')}<div class="cg" style="margin-top:12px">${BA[tb].map(r=>`<button class="rc" onclick="${r[0]=='pay'?"st.sub='pay';go('staff')":`st.br='${r[0]}';vBA()`}"><i style="background:${r[4]}">${r[3]}</i><span><b>${r[1]}</b><small>${r[2]}</small></span></button>`).join('')}</div>`)
+}
+function copyCsv(){const t=document.querySelector('#rep table');if(!t)return alert('There is no table to copy.');const csv=[...t.rows].map(r=>[...r.cells].map(c=>'"'+c.textContent.replace(/"/g,'""').trim()+'"').join(',')).join(String.fromCharCode(10));(navigator.clipboard?navigator.clipboard.writeText(csv):Promise.reject()).then(()=>alert('Copied. Paste it into Excel or Notepad.')).catch(()=>prompt('Copy this text (Ctrl+C):',csv))}
+
+/* Money reports */
+RP.pl=()=>{let pv=0;return tbl(['Month','Revenue','Growth','New clients','Expenses','Net profit'],mths(6).map(k=>{const r=sum(live().flatMap(b=>b.pays).filter(p=>p.day.slice(0,7)==k),p=>p.amt),e=sum(db.exp.filter(x=>x.day.slice(0,7)==k),x=>x.amt),nc=clients().filter(x=>x.first.day.slice(0,7)==k).length,g=pv?Math.round((r-pv)/pv*100)+'%':'—';pv=r;return[k,m(r),g,nc,m(e),`<b class="${r-e<0?'bad':'ok'}">${m(r-e)}</b>`]}))};
+RP.inc=()=>{const nm=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],a=nm.map(()=>0);live().flatMap(b=>b.pays).filter(p=>p.day.slice(0,7)==st.mon).forEach(p=>a[new Date(p.day+'T00:00').getDay()]+=p.amt);const mx=Math.max(1,...a);return monIn()+tbl(['Day','Revenue','',''],nm.map((n,i)=>[n,m(a[i]),`<div class="bb" style="width:${a[i]/mx*160}px"></div>`,a[i]==mx&&mx>1?'<b class="ok">Busiest</b>':'']))};
+RP.dss=()=>{const ds=[...new Set([...mb().map(b=>b.day),...db.exp.filter(e=>e.day.slice(0,7)==st.mon).map(e=>e.day)])].sort();return monIn()+tbl(['Date','Service','Product','Package','Membership','Prepaid','Walk-ins','Bills','Avg bill','Expenses','Net day income'],ds.map(d=>{const bs=mb().filter(b=>b.day==d),ls=bs.flatMap(b=>b.lines),by=k=>m(sum(ls.filter(l=>l.k==k),l=>l.price*l.qty)),e=sum(db.exp.filter(x=>x.day==d),x=>x.amt),c=sum(live().flatMap(b=>b.pays).filter(p=>p.day==d),p=>p.amt);return[d,by('s'),by('p'),by('k'),by('m'),by('w'),bs.filter(b=>!b.cid).length,bs.length,m(bs.length?sum(bs,b=>b.total)/bs.length:0),m(e),m(c-e)]}))};
+RP.sal=()=>{const g=st.sg||'item',TY={s:'Service',p:'Product',k:'Package',m:'Membership',w:'Prepaid'},a={};mb().forEach(b=>b.lines.forEach(l=>{const key=g=='item'?l.name:TY[l.k],amt=l.price*l.qty;a[key]=a[key]||[0,0,0];a[key][0]+=l.qty;a[key][1]+=amt;a[key][2]+=b.sub?amt/b.sub*b.tax:0}));const tot=sum(Object.values(a),x=>x[1])||1;return monIn()+seg2([['item','By item'],['type','By type']],'sg')+tbl([g=='item'?'Item':'Type','Qty','Revenue','Tax','Contribution'],Object.entries(a).sort((x,y)=>y[1][1]-x[1][1]).map(([k,x])=>[esc(k),x[0],m(x[1]),m(x[2]),Math.round(x[1]/tot*100)+'%']))};
+RP.dsc=()=>{const bs=mb().filter(b=>b.disc>0),lo=sum(bs,b=>b.redeemed||0),sf={};bs.forEach(b=>{const t=sum(b.lines,l=>l.price*l.qty)||1;b.lines.forEach(l=>{const n=stfName(l.staff)||'Unassigned';sf[n]=(sf[n]||0)+b.disc*l.price*l.qty/t})});return monIn()+`<div class="kps">${card('Manual and membership',m(sum(bs,b=>b.disc)-lo))}${card('Loyalty',m(lo))}${card('Referral',m(0))}${card('Total',m(sum(bs,b=>b.disc)),'bad')}</div><h3>Staff-wise</h3>`+tbl(['Staff','Discount on their services'],Object.entries(sf).sort((a,b)=>b[1]-a[1]).map(([k,x])=>[esc(k),m(x)]))+'<h3 style="margin-top:12px">Bills with discount</h3>'+tbl(['Bill','Date','Customer','Discount'],bs.map(b=>[b.no,b.day,esc(b.cust||'Walk-in'),m(b.disc)]))};
+RP.exr=()=>{const cats=[...new Set(db.exp.map(e=>e.cat))],rows=db.exp.filter(e=>e.day.slice(0,7)==st.mon&&(!st.cat||e.cat==st.cat));return monIn()+`<div class="f"><select onchange="st.cat=this.value;vBA()"><option value="">All categories</option>${cats.map(c=>`<option ${c==st.cat?'selected':''}>${esc(c)}</option>`).join('')}</select></div><p><b>Total: ${m(sum(rows,e=>e.amt))}</b></p>`+tbl(['Date','Category','Name','Mode','Amount'],rows.map(e=>[e.day,esc(e.cat),esc(e.name),e.mode,m(e.amt)]))};
+RP.roas=()=>{const k=st.mon,ad=db.ads[k]=db.ads[k]||{};return monIn()+tbl(['Channel','Ad spend (₹)','New clients','Revenue','ROAS'],CH.map(c=>{const cl=clients().filter(x=>x.c.src==c),nc=cl.filter(x=>x.first.day.slice(0,7)==k).length,rv=sum(cl.flatMap(x=>x.bs).filter(b=>b.day.slice(0,7)==k),b=>b.total),sp=ad[c]||0;return[c,`<input type="number" min="0" style="width:100px" value="${sp||''}" onchange="db.ads['${k}']['${c}']=+this.value||0;save();vBA()">`,nc,m(rv),sp?(rv/sp).toFixed(1)+'x':'—']}))+'<p class="mut">Choose each customer’s Source when you add them in the Customers tab.</p>'};
+RP.meta=()=>{const k=st.mon,v2=db.meta[k]||0,sent=Object.keys(db.sent).filter(x=>x.split('|')[2]==k).length;return monIn()+`<div class="f c2"><label>Amount billed by Meta (₹)<input type="number" min="0" value="${v2||''}" onchange="db.meta['${k}']=+this.value||0;save();vBA()"></label></div><div class="kps">${card('Messages sent from Marketing tab',sent)}${card('Meta billed',m(v2),'bad')}${card('Cost per message',sent?m(v2/sent):'—')}</div><p class="mut">This page cannot connect to Meta, so copy the amount from your Meta invoice.</p>`};
+
+/* Client reports */
+RP.ret=()=>{const cl=clients(),rep=cl.filter(x=>x.n>1),old=cl.filter(x=>x.first.day.slice(0,7)<T().slice(0,7)),risk=cl.filter(x=>ago(x.last.day)>45);return `<div class="kps">${card('Clients',cl.length)}${card('Repeat rate',(cl.length?Math.round(rep.length/cl.length*100):0)+'%','ok')}${card('New-client retention',(old.length?Math.round(old.filter(x=>x.n>1).length/old.length*100):0)+'%')}${card('Visits per client',cl.length?(sum(cl,x=>x.n)/cl.length).toFixed(1):'0')}${card('Lifetime value',m(cl.length?sum(cl,x=>x.sp)/cl.length:0))}${card('Revenue at risk',m(sum(risk,x=>x.sp)),'bad')}</div><h3>Lapsing clients (no visit in 45+ days)</h3>`+tbl(['Client','Mobile','Last visit','Visits','Lifetime spend'],risk.map(x=>[esc(x.c.name),esc(x.c.phone),x.last.day,x.n,m(x.sp)]))};
+RP.vip=()=>{const cl=clients().sort((a,b)=>b.sp-a.sp),k=cl.slice(0,Math.max(1,Math.ceil(cl.length*.2))),tt=sum(cl,x=>x.sp)||1;return `<p class="mut">Your top 20% of clients (${k.length}) bring ${Math.round(sum(k,x=>x.sp)/tt*100)}% of revenue.</p>`+tbl(['Client','Mobile','Visits','Spent','Share','Last visit','Status'],k.map(x=>[esc(x.c.name),esc(x.c.phone),x.n,m(x.sp),Math.round(x.sp/tt*100)+'%',x.last.day,ago(x.last.day)>45?'<b class="bad">At risk</b>':'<b class="ok">Active</b>']))};
+RP.single=()=>{const s=clients().filter(x=>x.n==1),rp=clients().filter(x=>x.n>1),cnt=f=>{const a={};s.forEach(x=>x.bs[0].lines.forEach(l=>{const n=f(l);a[n]=(a[n]||0)+1}));return Object.entries(a).sort((p,q)=>q[1]-p[1]).slice(0,5).map(e=>`${esc(e[0])} (${e[1]})`).join(', ')||'—'};return `<div class="kps">${card('Single-visit clients',s.length)}${card('Avg bill (single visit)',m(s.length?sum(s,x=>x.sp)/s.length:0))}${card('Avg first bill (repeat clients)',m(rp.length?sum(rp,x=>x.first.total)/rp.length:0))}${card('Used a discount',s.filter(x=>x.bs[0].disc>0).length)}</div><p><b>Services they had:</b> ${cnt(l=>l.name)}</p><p><b>Staff who served them:</b> ${cnt(l=>stfName(l.staff)||'Unassigned')}</p>`+tbl(['Client','Mobile','Visit date','Services','Staff','Bill','Discount'],s.map(x=>{const b=x.bs[0];return[esc(x.c.name),esc(x.c.phone),b.day,esc(b.lines.map(l=>l.name).join(', ')),esc([...new Set(b.lines.map(l=>stfName(l.staff)))].filter(Boolean).join(', ')),m(b.total),m(b.disc)]}))};
+RP.seg=()=>{const cl=clients(),G=[['Active (last 30 days)',x=>ago(x.last.day)<=30,'ok'],['Churn risk (31 to 60 days)',x=>ago(x.last.day)>30&&ago(x.last.day)<=60,'wn'],['Defected (over 60 days)',x=>ago(x.last.day)>60,'bad']];return `<div class="kps">${G.map(g=>card(g[0],cl.filter(g[1]).length,g[2])).join('')}</div>`+G.map(g=>`<h3 style="margin-top:12px">${g[0]}</h3>`+tbl(['Client','Mobile','Last visit','Spent'],cl.filter(g[1]).map(x=>[esc(x.c.name),esc(x.c.phone),x.last.day,m(x.sp)]))).join('')};
+RP.loy=()=>{const bs=live().filter(b=>b.redeemed>0),by={},cu={};bs.forEach(b=>{by[b.day]=(by[b.day]||0)+b.redeemed;const n=b.cust||'Walk-in';cu[n]=(cu[n]||0)+b.redeemed});return `<div class="kps">${card('Total redeemed',m(sum(bs,b=>b.redeemed)))}${card('Points outstanding',sum(db.customers,c=>c.points||0))}</div><h3>Daily redemptions</h3>`+tbl(['Date','Bills','Discount given'],Object.entries(by).sort().reverse().map(([d,a])=>[d,bs.filter(b=>b.day==d).length,m(a)]),'No redemptions yet. Turn on loyalty in Settings.')+'<h3 style="margin-top:12px">Top redeemers</h3>'+tbl(['Client','Redeemed'],Object.entries(cu).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,x])=>[esc(k),m(x)]))};
+RP.ref=()=>{const by={};db.customers.filter(c=>c.ref).forEach(c=>{const r=db.customers.find(x=>x.phone==c.ref);if(!r)return;const bs=live().filter(b=>b.cid==c.id);by[r.id]=by[r.id]||{r,n:0,v:0,rv:0};by[r.id].n++;if(bs.length)by[r.id].v++;by[r.id].rv+=sum(bs,b=>b.total)});return tbl(['Referrer','Mobile','Referred','Visited','Revenue from referrals'],Object.values(by).sort((a,b)=>b.rv-a.rv).map(x=>[esc(x.r.name),esc(x.r.phone),x.n,x.v,m(x.rv)]),'No referrals yet. Fill “Referred by” when you add a customer.')};
+
+/* Staff reports */
+RP.ssl=()=>monIn()+(db.staff.map(s=>{const bs=mb().filter(b=>b.lines.some(l=>l.staff==s.id)),ls=bs.flatMap(b=>b.lines.filter(l=>l.staff==s.id)),tot=sum(ls,l=>l.price*l.qty),it={};ls.forEach(l=>{it[l.name]=it[l.name]||[0,0];it[l.name][0]+=l.qty;it[l.name][1]+=l.price*l.qty});return `<details class="box"><summary><b>${esc(s.name)}</b> · ${m(tot)} · ${bs.length} bills · avg ${m(bs.length?tot/bs.length:0)}</summary><h3 style="margin-top:10px">Items sold</h3>${tbl(['Item','Qty','Amount'],Object.entries(it).map(([k,x])=>[esc(k),x[0],m(x[1])]))}<h3 style="margin-top:10px">Bills</h3>${tbl(['Bill','Date','Customer','Amount'],bs.map(b=>[b.no,b.day,esc(b.cust||'Walk-in'),m(sum(b.lines.filter(l=>l.staff==s.id),l=>l.price*l.qty))]))}</details>`}).join('')||'<p class="mut">Add staff first.</p>');
+RP.sut=()=>{const sh=st.sh||9,mn=st.mn||45,[y,mo]=st.mon.split('-').map(Number),n=new Date(y,mo,0).getDate();return monIn()+`<div class="f c2"><label>Shift hours per day<input type="number" min="1" value="${sh}" onchange="st.sh=+this.value||9;vBA()"></label><label>Average minutes per service<input type="number" min="5" value="${mn}" onchange="st.mn=+this.value||45;vBA()"></label></div>`+tbl(['Staff','Days present','Available hours','Services done','Booked hours','Idle hours','Utilization'],db.staff.map(s=>{const dp=Array.from({length:n},(_,i)=>db.att[`${st.mon}-${String(i+1).padStart(2,'0')}|${s.id}`]).filter(x=>x=='P').length,av=dp*sh,sv=sum(mb().flatMap(b=>b.lines).filter(l=>l.staff==s.id&&l.k=='s'),l=>l.qty),bk=sv*mn/60;return[esc(s.name),dp,av,sv,bk.toFixed(1),Math.max(0,av-bk).toFixed(1),av?Math.round(bk/av*100)+'%':'—']}))+'<p class="mut">Booked hours are estimated from services done and the average minutes above. Mark attendance in the Staff tab.</p>'};
+
+/* Operations reports */
+RP.bills=()=>{const tb=st.lb||'all',all=db.bills.filter(b=>b.day>=F()&&b.day<=U()),L=tb=='del'?all.filter(b=>b.del):tb=='due'?all.filter(b=>!b.del&&dueOf(b)>0):all.filter(b=>!b.del);return rangeIn()+seg2([['all','All bills'],['due','Outstanding dues'],['del','Deleted bills']],'lb')+tbl(['Bill','Date','Customer','Items','Total','Paid','Due',''],L.map(b=>[b.no,b.day,esc(b.cust||'Walk-in'),esc(b.lines.map(l=>l.name).join(', ')),m(b.total),m(paidOf(b)),m(dueOf(b)),b.del?`<button onclick="guard('res',${b.no})">Restore</button>`:`<button onclick="rcpt(db.bills.find(x=>x.no==${b.no}))">Print</button> <button onclick="collect(${b.no})">Collect</button> <button onclick="guard('edit',${b.no})">Edit</button> <button aria-label="Delete" onclick="guard('del',${b.no})">×</button>`]))};
+RP.apr=()=>{const L=db.appts.filter(a=>a.day>=F()&&a.day<=U()&&(!st.as||a.st==st.as)&&(!st.af||a.staff==st.af)&&(!st.av||a.svc==st.av)).sort((a,b)=>a.day+a.time<b.day+b.time?-1:1);return rangeIn()+`<div class="f c5"><select onchange="st.as=this.value;vBA()"><option value="">All status</option>${['Scheduled','Started','Billed','No-show'].map(x=>`<option ${x==st.as?'selected':''}>${x}</option>`).join('')}</select><select onchange="st.af=this.value;vBA()"><option value="">All staff</option>${opts(db.staff.map(s=>[s.id,s.name]),st.af)}</select><select onchange="st.av=this.value;vBA()"><option value="">All services</option>${opts(db.services.map(s=>[s.id,s.name]),st.av)}</select></div>`+tbl(['Date','Time','Customer','Mobile','Service','Staff','Status'],L.map(a=>[a.day,a.time,esc(a.name),esc(a.phone),esc(svcName(a.svc)),esc(stfName(a.staff)),a.st]))};
+RP.stk=()=>{const sold={};mb().forEach(b=>b.lines.filter(l=>l.k=='p').forEach(l=>sold[l.id]=(sold[l.id]||0)+l.qty));return monIn()+tbl(['Product','Price','In stock','Alert at','Sold (month)','Status'],db.products.map(p=>[esc(p.name),m(p.price),p.stock,p.min,sold[p.id]||0,p.stock<=p.min?'<b class="bad">Low</b>':'<b class="ok">OK</b>']))};
+RP.pkc=()=>{const t=st.pt||'pre';return seg2([['pre','Prepaid'],['mem','Membership']],'pt')+(t=='pre'?tbl(['Client','Mobile','Wallet balance','Package','Sessions left'],db.customers.flatMap(c=>{const ps=(c.pkgs||[]).filter(p=>p.left>0);return !ps.length&&!c.wallet?[]:(ps.length?ps:[{name:'—',left:'—'}]).map(p=>[esc(c.name),esc(c.phone),m(c.wallet||0),esc(p.name),p.left])})):tbl(['Client','Mobile','Plan','Valid till','Status'],db.customers.filter(c=>c.mem).map(c=>[esc(c.name),esc(c.phone),esc(c.mem.name),c.mem.until,c.mem.until>=T()?'<b class="ok">Active</b>':'<b class="bad">Expired</b>'])))};
+RP.fcs=()=>{const q=(st.fq||'').toLowerCase(),a={};if(q)rb().forEach(b=>b.lines.filter(l=>l.name.toLowerCase().includes(q)).forEach(l=>{const k=b.cid||0;a[k]=a[k]||{n:0,last:'',amt:0};a[k].n+=l.qty;a[k].amt+=l.price*l.qty;if(b.day>a[k].last)a[k].last=b.day}));return rangeIn()+`<div class="f"><input placeholder="Type a service name, for example Keratin" value="${esc(st.fq||'')}" onchange="st.fq=this.value;vBA()"></div>`+tbl(['Client','Mobile','Times availed','Spent','Last done'],Object.entries(a).map(([id,x])=>{const c=db.customers.find(y=>y.id==id)||{name:'Walk-in',phone:''};return[esc(c.name),esc(c.phone),x.n,m(x.amt),x.last]}),q?'No clients found.':'Search for a service above.')};
+
+/* Settings */
+function vSet(){
+ const s=db.salon;
+ out(`<h2>Settings</h2><section class="box"><h3>Salon profile</h3><div class="f c2"><label>Salon name<input value="${esc(s.name)}" onchange="db.salon.name=this.value;save();render()"></label><label>Phone<input value="${esc(s.phone)}" onchange="db.salon.phone=this.value;save()"></label><label>Address<input value="${esc(s.addr)}" onchange="db.salon.addr=this.value;save()"></label><label>GST % (0 for none)<input type="number" min="0" value="${s.gst}" onchange="db.salon.gst=+this.value||0;save()"></label></div></section>
+ <section class="box"><h3>Services</h3>${db.services.map(x=>`<div class="f c2" style="grid-template-columns:1fr 110px 36px"><input value="${esc(x.name)}" onchange="db.services.find(y=>y.id==${x.id}).name=this.value.trim();save()"><input type="number" min="0" value="${x.price}" onchange="db.services.find(y=>y.id==${x.id}).price=+this.value||0;save()"><button aria-label="Delete" onclick="del('services',${x.id})">×</button></div>`).join('')}<div class="f c2" style="grid-template-columns:1fr 110px 80px"><input id="vn" placeholder="New service"><input id="vp" type="number" min="0" placeholder="Price"><button class="pri" onclick="addV()">Add</button></div></section>
+ ${ownerSet()}${planSets()}<section class="box"><h3>Backup</h3><p class="mut">Data is saved in this browser only. Copy this text and keep it safe. Paste it back to restore.</p><textarea id="bk" rows="4">${esc(JSON.stringify(db))}</textarea><div class="f"><button class="pri" onclick="restore()">Restore from text</button></div></section>`)
+}
+function addV(){const n=$('#vn').value.trim();if(!n)return;db.services.push({id:nid(),name:n,price:+$('#vp').value||0});save();vSet()}
+function restore(){try{const d=JSON.parse($('#bk').value);if(!d.salon||!d.bills)throw 0;if(!confirm('Replace all current data?'))return;db=Object.assign({pk:[],mem:[],pp:[],loy:{on:0,earn:1,val:1},assets:[],tasks:[],tpl:{},sent:{},chk:{},ph:[],ads:{},meta:{}},d);save();render()}catch(e){alert('That text is not a valid backup.')}}
+render();
+</script></body></html>
